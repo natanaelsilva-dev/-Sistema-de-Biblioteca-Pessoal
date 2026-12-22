@@ -1,57 +1,41 @@
-# MyLibrary v1.0
+# 📚 MyLibrary
 
-Sistema de Biblioteca Pessoal com backend em Spring Boot e frontend em Angular.
+Sistema para organizar uma biblioteca pessoal: cadastra livros, controla empréstimos e mostra o que está atrasado.
 
-# NATANAEL SILVA DA CRUZ #
+Projeto completo, com servidor em **Java e Spring Boot** e telas em **Angular**.
+
+## O que ele faz
+
+**Livros e categorias:** cadastro, busca por título ou autor e filtros por categoria e situação.
+
+**Empréstimos:** registra para quem o livro foi emprestado, o telefone e as datas, e guarda o histórico de cada livro.
+
+**Atrasos:** relatório com os empréstimos vencidos e os dias de atraso.
+
+**Painel:** totais e os cinco últimos empréstimos.
+
+## Regras que o sistema garante
+
+Um livro emprestado não pode ser emprestado de novo nem excluído. Uma categoria que tem livros não pode ser apagada. Ao registrar a devolução, o livro volta a ficar disponível.
 
 ## Tecnologias
 
-- Backend: Java 17, Spring Boot 3.x, Spring Web, Spring Data JPA, H2 Database e Bean Validation.
-- Frontend: Angular 21, Reactive Forms e CSS simples.
-- API base: `http://localhost:8080/api`
+| Parte | Tecnologias |
+| --- | --- |
+| Servidor | Java 17, Spring Boot 3, Spring Data JPA, Bean Validation |
+| Telas | Angular 21, TypeScript, Reactive Forms |
+| Banco de dados | H2, em memória, já com dados de exemplo |
 
-## Estrutura
+## Como rodar
 
-```text
-mylibrary/
-  backend/
-  frontend/
-```
-
-## Como rodar o backend
-
-Entre na pasta do backend:
+Servidor, em http://localhost:8080:
 
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-Se `mvn` nao estiver no PATH, rode o projeto pelo Maven da sua IDE ou adicione o Maven ao PATH.
-
-O backend sobe em:
-
-```text
-http://localhost:8080
-```
-
-H2 Console:
-
-```text
-http://localhost:8080/h2-console
-```
-
-Dados de conexao do H2:
-
-```text
-JDBC URL: jdbc:h2:mem:mylibrary
-User: sa
-Password: deixe em branco
-```
-
-## Como rodar o frontend
-
-Entre na pasta do frontend:
+Telas, em http://localhost:4200:
 
 ```bash
 cd frontend
@@ -59,54 +43,18 @@ npm install
 npm start
 ```
 
-O frontend sobe em:
+## Principais endereços da API
 
-```text
-http://localhost:4200
-```
+| Endereço | Para que serve |
+| --- | --- |
+| `GET /api/livros?categoriaId=&status=&busca=` | Lista e filtra livros |
+| `POST /api/livros` | Cadastra um livro |
+| `GET /api/categorias` | Lista categorias |
+| `POST /api/emprestimos/emprestar` | Registra um empréstimo |
+| `POST /api/emprestimos/{id}/devolver` | Registra a devolução |
+| `GET /api/emprestimos/atrasados` | Lista os atrasos |
+| `GET /api/dashboard` | Dados do painel |
 
-## Endpoints principais
+## Autor
 
-Categorias:
-
-- `GET /api/categorias`
-- `GET /api/categorias/{id}`
-- `POST /api/categorias`
-- `DELETE /api/categorias/{id}`
-
-Livros:
-
-- `GET /api/livros`
-- `GET /api/livros/{id}`
-- `POST /api/livros`
-- `DELETE /api/livros/{id}`
-- `GET /api/livros?categoriaId=&status=&busca=`
-
-Emprestimos:
-
-- `GET /api/emprestimos`
-- `GET /api/emprestimos/ativos`
-- `GET /api/emprestimos/atrasados`
-- `GET /api/livros/{id}/emprestimos`
-- `POST /api/emprestimos/emprestar`
-- `POST /api/emprestimos/{id}/devolver`
-
-Dashboard:
-
-- `GET /api/dashboard`
-
-## Funcionalidades implementadas
-
-- Cadastro, listagem e exclusao de categorias com nome unico.
-- Bloqueio de exclusao de categoria quando ela possui livros.
-- Cadastro, listagem, busca e filtros de livros por categoria, status e titulo/autor.
-- Status inicial automatico `DISPONIVEL` para todo livro criado.
-- Exclusao de livro somente quando estiver `DISPONIVEL`.
-- Emprestimo de livro disponivel com pessoa, telefone e datas.
-- Bloqueio de emprestimo para livro ja `EMPRESTADO`.
-- Devolucao de emprestimo ativo com mudanca do livro para `DISPONIVEL`.
-- Historico de emprestimos por livro.
-- Dashboard com totais e lista dos 5 ultimos emprestimos.
-- Relatorio de emprestimos atrasados com dias de atraso.
-- Dados iniciais criados via `CommandLineRunner`.
-- CORS configurado para `http://localhost:4200`.
+Natanael Silva · [github.com/natanaelsilva-dev](https://github.com/natanaelsilva-dev)
